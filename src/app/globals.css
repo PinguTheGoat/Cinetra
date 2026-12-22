@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  color-scheme: dark;
+
+  /* Gallery-Black Monochrome Ramps (OKLCH) */
+  --gray-950: oklch(0.06 0 0);
+  --gray-900: oklch(0.115 0 0);
+  --gray-850: oklch(0.165 0 0);
+  --gray-800: oklch(0.21 0 0);
+
+  --gray-50: oklch(0.98 0 0);
+  --gray-200: oklch(0.88 0 0);
+  --gray-300: oklch(0.72 0 0);
+  --gray-500: oklch(0.55 0 0);
+
+  --sage-400: oklch(0.76 0.14 152);
+  --sage-950: oklch(0.20 0.04 152);
+
+  --sky-400: oklch(0.74 0.11 230);
+  --sky-950: oklch(0.20 0.04 230);
+
+  --crimson-500: oklch(0.62 0.21 25);
+  --crimson-950: oklch(0.22 0.06 25);
+}
+
+@theme {
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+
+  /* Semantic Role Tokens */
+  --color-canvas: var(--gray-950);
+  --color-surface: var(--gray-900);
+  --color-elevated: var(--gray-850);
+  --color-hover-surface: var(--gray-800);
+
+  --color-ink: var(--gray-50);
+  --color-ink-secondary: var(--gray-300);
+  --color-ink-muted: var(--gray-500);
+
+  --color-accent: var(--gray-50);
+  --color-accent-hover: var(--gray-200);
+  --color-on-accent: var(--gray-950);
+
+  --color-free: var(--sage-400);
+  --color-free-soft: var(--sage-950);
+
+  --color-stream: var(--sky-400);
+  --color-stream-soft: var(--sky-950);
+
+  --color-danger: var(--crimson-500);
+  --color-danger-soft: var(--crimson-950);
+
+  --color-hairline: oklch(1 0 0 / 0.10);
+  --color-control-border: oklch(1 0 0 / 0.22);
+}
+
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  scroll-padding-block-start: 5rem;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Global Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Crisp Monochrome Selection */
+::selection {
+  background: oklch(0.98 0 0 / 0.22);
+  color: var(--color-ink);
+}
+
+/* Elevation Shadows with Forced-Colors Border Fallback */
+.shadow-elevation {
+  border: 1px solid transparent;
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.55),
+    0 16px 36px -14px oklch(0 0 0 / 0.75);
+}
+
+/* Tabular Numerals */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal Rail Scrollbar Hiding */
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sleek Page Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-800);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.32 0 0);
+}
+
+/* Reduced Motion Global Guard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
